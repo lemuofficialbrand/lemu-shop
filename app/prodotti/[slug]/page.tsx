@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="lg:grid lg:grid-cols-[7fr_5fr]">
           <div data-field={field} className="relative overflow-hidden">
             <div className="relative aspect-[5/4] lg:sticky lg:top-0 lg:aspect-auto lg:h-[min(52rem,calc(100svh-5.5rem))]">
-              <Shoe3D key={item.slug} src={cutout(item.slug)} alt={`${item.name}, ${item.color}, vista di lato`} sizes="(min-width:1024px) 58vw, 100vw" imageClassName="object-contain p-[7%] pt-2 lg:p-[11%] lg:pt-[5%]" />
+              <Shoe3D key={item.slug} src={cutout(item.slug)} alt={`${item.name}, ${item.color}, vista di lato`} sizes="(min-width:1024px) 58vw, 100vw" imageClassName="object-contain p-[7%] pt-2 pb-[13%] lg:p-[11%] lg:pt-[5%]" />
               <p className="shoe3d-hint pointer-events-none absolute inset-x-0 bottom-3 text-center text-note font-semibold lg:bottom-6">Trascina la scarpa per girarla</p>
             </div>
           </div>
