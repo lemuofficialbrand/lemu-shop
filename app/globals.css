@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf8f5;
+  --color-ink: #161214;
+  --color-muted: #5a524c;
+  --color-line: #e0d7cb;
+  --color-vino: #6b1e2b;
+  --color-error: #a3231f;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --breakpoint-xl: 75rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --text-note: 0.9375rem;
+  --text-body: 1.0625rem;
+}
+
+:root { --gutter: clamp(16px, 4vw, 64px); }
+html { background: var(--color-paper); color: var(--color-ink); scroll-padding-top: 1rem; }
+body { font-size: var(--text-body); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+/* Campi colore: sfondo, testo, accento e bottone cambiano insieme. */
+[data-field] { background-color: var(--field); color: var(--on); transition: background-color 400ms ease, color 400ms ease; }
+[data-field="vino"] { --field: #6b1e2b; --on: #faf8f5; --accent: #f0a868; --btn: #faf8f5; --btn-on: #161214; --soft: rgb(250 248 245 / 0.14); }
+[data-field="cipria"] { --field: #edc4b8; --on: #161214; --accent: #6b1e2b; --btn: #161214; --btn-on: #faf8f5; --soft: rgb(255 255 255 / 0.42); }
+[data-field="ambra"] { --field: #e39a5c; --on: #161214; --accent: #561420; --btn: #161214; --btn-on: #faf8f5; --soft: rgb(255 255 255 / 0.34); }
+[data-field="sabbia"] { --field: #e8d3b4; --on: #161214; --accent: #6b1e2b; --btn: #161214; --btn-on: #faf8f5; --soft: rgb(255 255 255 / 0.45); }
+[data-field="cielo"] { --field: #bfd0de; --on: #161214; --accent: #6b1e2b; --btn: #161214; --btn-on: #faf8f5; --soft: rgb(255 255 255 / 0.42); }
+
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, label { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  dialog { color: var(--color-ink); background: var(--color-paper); max-width: none; max-height: none; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+}
+
+@utility display { font-stretch: 125%; font-weight: 850; line-height: 0.92; letter-spacing: -0.035em; }
+@utility title { font-stretch: 116%; font-weight: 780; line-height: 1.02; letter-spacing: -0.025em; }
+@utility gutter { padding-inline: var(--gutter); }
+@utility prose-w { max-width: 62ch; }
+
+@utility btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 3.25rem; padding: 0.75rem 1.6rem;
+  border-radius: 99px; font-weight: 680; line-height: 1.15; text-align: center; background: var(--btn, var(--color-ink)); color: var(--btn-on, var(--color-paper));
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
+  &:active:not(:disabled) { transform: scale(0.97); }
+}
+@utility link { text-decoration: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+@utility pill {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.5rem 1.05rem; border-radius: 99px; white-space: nowrap; font-weight: 600;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  &:active { transform: scale(0.97); }
+}
+
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+/* La scarpa entra dal lato del tacco, come in un passo. */
+.step-in { transition: opacity 320ms var(--ease-out), transform 520ms var(--ease-out); }
+@starting-style { .step-in { opacity: 0; transform: translateX(-7%) rotate(-5deg); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-shoe { transition: transform 260ms var(--ease-out); }
+  .card:hover .card-shoe { transform: translateY(-3%) rotate(-3deg); }
+  .btn:hover:not(:disabled) { opacity: 0.88; }
+  .link:hover { text-decoration-thickness: 3px; }
+}
+
+/* Finestre: carrello e guida taglie. */
+dialog::backdrop { background: rgb(22 18 20 / 0.55); opacity: 0; transition: opacity 250ms ease, overlay 250ms allow-discrete, display 250ms allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open]::backdrop { opacity: 0; } }
+.drawer { transform: translateX(100%); transition: transform 280ms var(--ease-drawer), overlay 280ms allow-discrete, display 280ms allow-discrete; }
+.drawer[open] { transform: none; transition-duration: 380ms; }
+@starting-style { .drawer[open] { transform: translateX(100%); } }
+.modal { opacity: 0; transform: scale(0.97); transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete; }
+.modal[open] { opacity: 1; transform: none; }
+@starting-style { .modal[open] { opacity: 0; transform: scale(0.97); } }
+
+.buybar { transform: translateY(110%); visibility: hidden; transition: transform 260ms var(--ease-out), visibility 260ms; }
+.buybar[data-show="true"] { transform: none; visibility: visible; }
+
+.spin { width: 1.1em; height: 1.1em; border-radius: 99px; border: 2.5px solid currentColor; border-right-color: transparent; animation: spin 700ms linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in, .card-shoe, .card:hover .card-shoe { transition: opacity 200ms ease; transform: none; }
+  @starting-style { .step-in { opacity: 0; transform: none; } }
+  .drawer, .drawer[open], .modal, .modal[open] { transform: none; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
+  .drawer { opacity: 0; } .drawer[open] { opacity: 1; }
+  @starting-style { .drawer[open], .modal[open] { opacity: 0; transform: none; } }
+  .buybar, .btn, .pill { transition: none; }
+  .btn:active:not(:disabled), .pill:active { transform: none; }
+}

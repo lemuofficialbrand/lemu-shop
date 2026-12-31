@@ -1,0 +1,47 @@
+{
+  "name": "lemu-shop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "images:fetch": "tsx scripts/fetch-images.ts",
+    "orders": "tsx --env-file-if-exists=.env scripts/orders.ts",
+    "test:e2e": "npm run test:prepare && playwright test --trace off",
+    "test:prepare": "tsx --env-file=.env.test scripts/migrate.ts && tsx --env-file=.env.test scripts/reset-test-db.ts && tsx --env-file=.env.test scripts/seed.ts && node --env-file=.env.test node_modules/next/dist/bin/next build"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "postgres": "^4.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "stripe": "^23.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
+    "typescript": "5.9"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
