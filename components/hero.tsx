@@ -16,11 +16,11 @@ export function Hero({ shoes, header }: { shoes: HeroShoe[]; header: React.React
     <section data-field={fieldFor(shoe.color)} className="relative overflow-hidden">
       {header}
       <div className="gutter relative grid pb-6 lg:min-h-[min(46rem,calc(100svh-5.5rem))] lg:grid-rows-[1fr_auto] lg:pb-10">
-        <h1 className="display extrude pt-6 text-[clamp(3.1rem,12.6vw,8rem)] uppercase lg:pt-8 lg:text-[clamp(4.6rem,7.6vw,11rem)]">
+        <h1 className="display extrude pt-6 text-[clamp(3.1rem,12.6vw,8rem)] uppercase lg:pt-8 lg:text-[clamp(3.9rem,6.5vw,10rem)]">
           Comode.<br /><span className="text-(--accent) transition-colors duration-400">Eleganti.</span>
         </h1>
 
-        <div className="relative -mt-[1.5vw] ml-auto aspect-[1.14] w-[94%] sm:w-[72%] lg:absolute lg:bottom-6 lg:right-[2%] lg:mt-0 lg:h-[82%] lg:w-auto lg:max-w-[52vw]">
+        <div className="relative -mt-[1.5vw] ml-auto aspect-[1.14] w-[94%] sm:w-[72%] lg:absolute lg:bottom-6 lg:right-[2%] lg:mt-0 lg:h-[82%] lg:w-auto lg:max-w-[50vw]">
           <Shoe3D key={shoe.slug} src={cutout(shoe.slug)} alt={`${shoe.name}, ${shoe.color}`} sizes="(min-width:1024px) 55vw, 96vw" align="bottom" imageClassName="object-contain object-bottom" />
         </div>
 
