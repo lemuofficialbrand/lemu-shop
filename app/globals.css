@@ -57,13 +57,32 @@ body { font-size: var(--text-body); line-height: 1.5; -webkit-font-smoothing: an
 .no-bar { scrollbar-width: none; }
 .no-bar::-webkit-scrollbar { display: none; }
 
-/* La scarpa entra dal lato del tacco, come in un passo. */
-.step-in { transition: opacity 320ms var(--ease-out), transform 520ms var(--ease-out); }
-@starting-style { .step-in { opacity: 0; transform: translateX(-7%) rotate(-5deg); } }
+/* Scarpa 3D: la foto resta sotto, la superficie WebGL la sostituisce quando è pronta. */
+.shoe3d { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.shoe3d:active { cursor: grabbing; }
+.shoe3d canvas { position: absolute; inset: -8% -12%; width: 124%; height: 116%; max-width: none; opacity: 0; pointer-events: none; }
+.shoe3d[data-ready] canvas { opacity: 1; }
+.shoe3d[data-ready] img { opacity: 0; }
+.shoe3d-shadow { position: absolute; left: 9%; right: 5%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(22 18 20 / 0.42), transparent); }
+.shoe3d:has(img[class*="p-["]) .shoe3d-shadow { display: none; }
+.shoe3d-hint { visibility: hidden; }
+.shoe3d[data-ready] ~ .shoe3d-hint { visibility: visible; }
+
+/* Titolo in rilievo: spessore pieno, luce dall'alto a sinistra. */
+.extrude { --edge: color-mix(in srgb, var(--field), black 42%); text-shadow: 0.008em 0.008em var(--edge), 0.016em 0.016em var(--edge), 0.024em 0.024em var(--edge), 0.032em 0.032em var(--edge), 0.04em 0.04em var(--edge), 0.048em 0.048em var(--edge); }
+
+/* Nelle schede la scarpa gira nello spazio mentre scorri; con il mouse esce dal riquadro. */
+.card-stage { perspective: 700px; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view(inline)) {
+    .card-stage .card-shoe { animation: turn linear both; animation-timeline: view(); }
+    @keyframes turn { from { rotate: y -34deg; } 50% { rotate: y 0deg; } to { rotate: y 30deg; } }
+  }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .card-shoe { transition: transform 260ms var(--ease-out); }
-  .card:hover .card-shoe { transform: translateY(-3%) rotate(-3deg); }
+  .card:hover .card-shoe { transform: translateZ(70px) translateY(-2%) rotateX(6deg) rotateZ(-4deg); }
   .btn:hover:not(:disabled) { opacity: 0.88; }
   .link:hover { text-decoration-thickness: 3px; }
 }
@@ -86,8 +105,7 @@ dialog[open]::backdrop { opacity: 1; }
 @keyframes spin { to { transform: rotate(1turn); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .step-in, .card-shoe, .card:hover .card-shoe { transition: opacity 200ms ease; transform: none; }
-  @starting-style { .step-in { opacity: 0; transform: none; } }
+  .card-shoe, .card:hover .card-shoe { transition: opacity 200ms ease; transform: none; }
   .drawer, .drawer[open], .modal, .modal[open] { transform: none; transition: opacity 200ms ease, overlay 200ms allow-discrete, display 200ms allow-discrete; }
   .drawer { opacity: 0; } .drawer[open] { opacity: 1; }
   @starting-style { .drawer[open], .modal[open] { opacity: 0; transform: none; } }

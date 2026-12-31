@@ -9,7 +9,7 @@ export const test = base.extend<{ allow: RegExp[] }>({
   allow: [async ({}, use) => { await use([]); }, { auto: true }],
   page: async ({ page, allow }, use) => {
     const problems: string[] = [];
-    const note = (s: string) => { if (!allow.some((r) => r.test(s))) problems.push(s); };
+    const note = (s: string) => { if (!/GL Driver Message/.test(s) && !allow.some((r) => r.test(s))) problems.push(s); };
     page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") note(`console: ${m.text()}`); });
     page.on("pageerror", (e) => note(`eccezione: ${e.message}`));
     page.on("response", (r) => { if (r.status() >= 400) note(`rete ${r.status()}: ${r.url()}`); });

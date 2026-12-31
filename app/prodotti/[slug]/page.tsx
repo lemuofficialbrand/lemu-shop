@@ -5,6 +5,7 @@ import { BuyBox } from "@/components/buy-box";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { ProductCard } from "@/components/product-card";
+import { Shoe3D } from "@/components/shoe-3d";
 import { getCatalog, getItem } from "@/lib/catalog";
 import { CATEGORIES, siteUrl } from "@/lib/config";
 import { cutout, fieldFor } from "@/lib/fields";
@@ -39,7 +40,8 @@ export default async function ProductPage({ params }: Props) {
         <div className="lg:grid lg:grid-cols-[7fr_5fr]">
           <div data-field={field} className="relative overflow-hidden">
             <div className="relative aspect-[5/4] lg:sticky lg:top-0 lg:aspect-auto lg:h-[min(52rem,calc(100svh-5.5rem))]">
-              <Image key={item.slug} src={cutout(item.slug)} alt={`${item.name}, ${item.color}, vista di lato`} fill priority quality={82} sizes="(min-width:1024px) 58vw, 100vw" className="step-in object-contain p-[7%] pt-2 lg:p-[11%] lg:pt-[5%]" />
+              <Shoe3D key={item.slug} src={cutout(item.slug)} alt={`${item.name}, ${item.color}, vista di lato`} sizes="(min-width:1024px) 58vw, 100vw" imageClassName="object-contain p-[7%] pt-2 lg:p-[11%] lg:pt-[5%]" />
+              <p className="shoe3d-hint pointer-events-none absolute inset-x-0 bottom-3 text-center text-note font-semibold lg:bottom-6">Trascina la scarpa per girarla</p>
             </div>
           </div>
           <div className="gutter py-7 lg:px-[clamp(2rem,4vw,4.5rem)] lg:py-12">

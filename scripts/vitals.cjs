@@ -3,7 +3,7 @@ const { chromium } = require("playwright");
 const base = process.argv[2] || "http://localhost:3000";
 const paths = ["/", "/scarpe", "/prodotti/stivaletto-donna-stile-chelsea-con-tacco-largo-bordeaux"];
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   for (const path of paths) {
     const runs = [];
     for (let i = 0; i < 3; i++) {

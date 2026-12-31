@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests", fullyParallel: true, workers: 3, retries: 0, timeout: 30_000, reporter: [["list"]],
-  use: { baseURL: "http://localhost:3100", locale: "it-IT" },
+  use: { baseURL: "http://localhost:3100", locale: "it-IT", launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } },
   projects: [
     { name: "telefono 390x844", testIgnore: /api\.spec/, use: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
     { name: "desktop 1440x900", testIgnore: /api\.spec/, use: { viewport: { width: 1440, height: 900 } } },

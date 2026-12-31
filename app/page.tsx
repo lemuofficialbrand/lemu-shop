@@ -33,7 +33,7 @@ export default async function Home() {
       <main id="contenuto">
         <section aria-label="Categorie" className="grid grid-cols-2 lg:grid-cols-4">
           {TILES.map((t) => (
-            <Link key={t.category} href={`/scarpe?categoria=${t.category}`} data-field={t.field} className={`card relative overflow-hidden focus-visible:-outline-offset-8 ${t.className}`}>
+            <Link key={t.category} href={`/scarpe?categoria=${t.category}`} data-field={t.field} className={`card card-stage relative overflow-hidden focus-visible:-outline-offset-8 ${t.className}`}>
               <h2 className={`title absolute left-[var(--gutter)] top-5 z-10 lg:left-7 lg:top-6 ${t.category === "stivaletti" ? "text-[clamp(2.2rem,5vw,4.6rem)]" : "max-w-[9ch] text-[clamp(1.3rem,2.1vw,2rem)]"}`}>{CATEGORIES[t.category]}</h2>
               <Image src={cutout(t.slug)} alt="" fill sizes={t.category === "stivaletti" ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw"} className={`card-shoe object-contain object-bottom ${t.category === "stivaletti" ? "px-[12%] pb-[7%] pt-[20%] lg:pt-[24%]" : "px-[9%] pb-[12%] pt-[30%]"}`} />
             </Link>
