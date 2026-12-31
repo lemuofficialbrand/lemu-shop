@@ -16,7 +16,7 @@ export function Hero({ shoes, header }: { shoes: HeroShoe[]; header: React.React
     <section data-field={fieldFor(shoe.color)} className="relative overflow-hidden">
       {header}
       <div className="gutter relative grid pb-6 lg:min-h-[min(46rem,calc(100svh-5.5rem))] lg:grid-rows-[1fr_auto] lg:pb-10">
-        <h1 className="display extrude pt-6 text-[clamp(3.1rem,12.6vw,8rem)] uppercase lg:pt-8 lg:text-[clamp(3.9rem,6.5vw,10rem)]">
+        <h1 className="display extrude relative z-10 w-fit pt-6 text-[clamp(3.1rem,12.6vw,8rem)] uppercase lg:pt-8 lg:text-[clamp(3.9rem,6.5vw,10rem)]">
           Comode.<br /><span className="text-(--accent) transition-colors duration-400">Eleganti.</span>
         </h1>
 

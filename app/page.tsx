@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { DepthScene } from "@/components/depth-scene";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero";
@@ -12,6 +13,7 @@ import { money } from "@/lib/money";
 export const revalidate = 300;
 
 const HERO = ["stivaletto-donna-con-cinturino-e-fibbia-dorata-cuoio", "stivaletto-donna-stile-chelsea-con-tacco-largo-bordeaux", "stivaletto-donna-elasticizzato-con-tacco-largo-blu", "chelsea-boot-donna-con-suola-carrarmato-nero"];
+const DEPTH = ["refresh-sneaker-donna-con-platform-e-dettaglio-animalier-bianco", "stivaletto-donna-con-plateau-e-tacco-largo-cuoio", "mocassino-donna-effetto-camoscio-cuoio", "lumberjack-sneaker-donna-con-platform-taupe"];
 const TILES: { category: Category; slug: string; field: Field; className: string }[] = [
   { category: "stivaletti", slug: "stivaletto-donna-elasticizzato-con-tacco-largo-blu", field: "cielo", className: "col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto" },
   { category: "stivali", slug: "stivale-donna-arricciato-con-tacco-a-spillo-bordeaux", field: "cipria", className: "aspect-[4/5] lg:aspect-square" },
@@ -25,6 +27,7 @@ export default async function Home() {
   const inStock = (i: (typeof items)[number]) => i.sizes.some((s) => s.available > 0);
   const picks = HERO.flatMap((slug) => items.filter((i) => i.slug === slug && inStock(i)));
   const shoes = (picks.length ? picks : items.slice(0, 4)).map(({ slug, name, color, priceCents }) => ({ slug, name, color, priceCents }));
+  const deep = DEPTH.flatMap((slug) => items.filter((i) => i.slug === slug && inStock(i))).map(({ slug, name, color, priceCents }) => ({ slug, name, color, priceCents }));
   const bordeaux = items.filter((i) => i.color === "Bordeaux" && inStock(i));
 
   return (
@@ -39,6 +42,8 @@ export default async function Home() {
             </Link>
           ))}
         </section>
+
+        {deep.length > 1 && <DepthScene shoes={deep} />}
 
         {bordeaux.length > 2 && (
           <section className="py-[clamp(4rem,9vw,8rem)]">

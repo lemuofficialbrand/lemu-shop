@@ -60,19 +60,40 @@ body { font-size: var(--text-body); line-height: 1.5; -webkit-font-smoothing: an
 /* Scarpa 3D: la foto resta sotto, la superficie WebGL la sostituisce quando è pronta. */
 .shoe3d { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .shoe3d:active { cursor: grabbing; }
-.shoe3d canvas { position: absolute; inset: -8% -12%; width: 124%; height: 116%; max-width: none; opacity: 0; pointer-events: none; }
+.shoe3d canvas { position: absolute; inset: -16% -26%; width: 152%; height: 132%; max-width: none; opacity: 0; pointer-events: none; }
 .shoe3d[data-ready] canvas { opacity: 1; }
 .shoe3d[data-ready] img { opacity: 0; }
-.shoe3d-shadow { position: absolute; left: 9%; right: 5%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(22 18 20 / 0.42), transparent); }
+.shoe3d-glow { position: absolute; inset: -14%; background: radial-gradient(closest-side, color-mix(in srgb, var(--field), white 24%), transparent); }
+.shoe3d-shadow { transform: scaleX(calc(1 - var(--up, 0) * 0.09)); opacity: calc(1 - var(--up, 0) * 0.45); position: absolute; left: 9%; right: 5%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgb(22 18 20 / 0.42), transparent); }
 .shoe3d:has(img[class*="p-["]) .shoe3d-shadow { display: none; }
 .shoe3d-hint { visibility: hidden; }
 .shoe3d[data-ready] ~ .shoe3d-hint { visibility: visible; }
+
+/* Scena in profondità: la sezione resta ferma mentre si scorre, la telecamera avanza. */
+.depth { position: relative; height: 320svh; background: #20080d; color: var(--color-paper); }
+.depth-pin { position: sticky; top: 0; height: 100svh; min-height: 34rem; overflow: hidden; background: radial-gradient(75% 65% at 66% 48%, #5a1a27, #2f0d15 55%, #20080d); }
+.depth canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.depth-beam { position: absolute; inset: -40% -10%; background: linear-gradient(103deg, transparent 47%, rgb(240 168 104 / 0.05) 48.5%, rgb(240 168 104 / 0.34) 50%, rgb(240 168 104 / 0.05) 51.5%, transparent 54%); transform: translateX(calc(38% - var(--p, 1) * 46%)); filter: blur(5px); }
+.depth-copy { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(1.5rem, 6svh, 4rem); pointer-events: none; }
+.depth-copy h2 { max-width: 7em; }
+.depth-links { display: grid; max-width: 25rem; font-size: var(--text-note); line-height: 1.25; font-weight: 600; opacity: 1; transition: opacity 400ms ease; }
+.depth-links a { pointer-events: auto; }
+.depth-letter { display: inline-block; transition: opacity 500ms ease, filter 600ms ease, transform 700ms var(--ease-out); transition-delay: calc(var(--n) * 38ms); }
+.depth-photos { position: absolute; inset: 30% 0 24%; display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-inline: 8%; }
+.depth-photos > div { position: relative; }
+.depth[data-ready] .depth-photos { visibility: hidden; }
+.depth[data-ready][data-step="0"] .depth-letter { opacity: 0; filter: blur(12px); transform: translateY(0.25em) scale(1.25); }
+.depth[data-ready]:is([data-step="0"], [data-step="1"]) .depth-links:not(:focus-within) { opacity: 0; }
+.depth[data-ready]:is([data-step="0"], [data-step="1"]) .depth-links:not(:focus-within) a { pointer-events: none; }
+@media (min-width: 900px) { .depth-photos { inset: 12% 0 12% 42%; } .depth-links { max-width: min(25rem, 27vw); } }
+@media (prefers-reduced-motion: reduce) { .depth { height: auto; } .depth-pin { position: relative; } .depth-letter { transition: none; } }
 
 /* Titolo in rilievo: spessore pieno, luce dall'alto a sinistra. */
 .extrude { --edge: color-mix(in srgb, var(--field), black 42%); text-shadow: 0.008em 0.008em var(--edge), 0.016em 0.016em var(--edge), 0.024em 0.024em var(--edge), 0.032em 0.032em var(--edge), 0.04em 0.04em var(--edge), 0.048em 0.048em var(--edge); }
 
 /* Nelle schede la scarpa gira nello spazio mentre scorri; con il mouse esce dal riquadro. */
 .card-stage { perspective: 700px; }
+.card-shoe { filter: drop-shadow(0 16px 12px rgb(22 18 20 / 0.3)); }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view(inline)) {
     .card-stage .card-shoe { animation: turn linear both; animation-timeline: view(); }
